@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      font-size: 16px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 8px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>日報入力</h2>
+
+日付
+<input type="date" id="date">
+
+始業時刻
+<input type="time" id="start">
+
+終業時刻
+<input type="time" id="end">
+
+勤務地
+<select id="place">
+  <option value="オンライン">オンライン</option>
+  <option value="出社">出社</option>
+</select>
+
+作業内容
+<textarea id="work" rows="8"></textarea>
+
+次回予定
+<textarea id="next" rows="8"></textarea>
+
+<button onclick="save()">日報を登録</button>
+
+<script>
+  document.getElementById("date").valueAsDate = new Date();
+  document.getElementById("start").value = "10:00";
+  document.getElementById("end").value = "19:00";
+
+  function save() {
+    var data = {
+      date: document.getElementById("date").value,
+      start: document.getElementById("start").value,
+      end: document.getElementById("end").value,
+      place: document.getElementById("place").value,
+      work: document.getElementById("work").value,
+      next: document.getElementById("next").value
+    };
+
+    google.script.run.saveData(data);
+  }
+</script>
+
+</body>
+</html>
